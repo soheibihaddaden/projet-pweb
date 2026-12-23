@@ -3,9 +3,9 @@
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 
-require 'php_mailer/Exception.php';
-require 'php_mailer/PHPMailer.php';
-require 'php_mailer/SMTP.php';
+require __DIR__ . '/partieHamouche/php_mailer/Exception.php';
+require __DIR__ . '/partieHamouche/php_mailer/PHPMailer.php';
+require __DIR__ . '/partieHamouche/php_mailer/SMTP.php';
 
 
 #this function return NULL if the mat is not from section
