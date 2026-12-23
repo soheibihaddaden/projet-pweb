@@ -12,7 +12,7 @@ require 'php_mailer/SMTP.php';
 #     else: returns the email
 function checkIfFromSection($mat) {
 
-    $jsonfile = file_get_contents("C:\\wamp64\\www\\sectionacadc\\partieHamouche\\util\\etudiant.json");
+    $jsonfile = file_get_contents(__DIR__ . '/util/etudiant.json');
     $array = json_decode($jsonfile, true) ;
     for ($i=0; $i < count($array) ; $i++)
         if (strcmp($array[$i]["matricule"] , $mat) == 0) return $array[$i]["email"] ; 
@@ -27,13 +27,13 @@ function sendConfirmationEmail($email , $confirmationCode)
     $mail->isSMTP();                      // Set mailer to use SMTP
     $mail->Host = 'smtp.gmail.com';       // Specify main and backup SMTP servers
     $mail->SMTPAuth = true;               // Enable SMTP authentication
-    $mail->Username = 'sectionacadc@gmail.com';   // SMTP username
-    $mail->Password = 'sectioncacad1312';   // SMTP password
+    $mail->Username = getenv('SMTP_USERNAME');   // SMTP username
+    $mail->Password = getenv('SMTP_PASSWORD');   // SMTP password
     $mail->SMTPSecure = 'tls';            // Enable TLS encryption, `ssl` also accepted
     $mail->Port = 587;                    // TCP port to connect to
 
     // Sender info
-    $mail->setFrom('sectionacadc@gmail.com', 'ACAD SECTION C');
+    $mail->setFrom(getenv('SMTP_USERNAME'), 'ACAD SECTION C');
 
     $mail->addAddress($email);
 

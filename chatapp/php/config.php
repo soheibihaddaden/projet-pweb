@@ -1,6 +1,6 @@
 <?php
   $conn=mysqli_connect("localhost","root","","chat");
-  if($conn)
+  if(!$conn)
   {
     echo ''.mysqli_connect_error(); // DATAbase connect 
   }
